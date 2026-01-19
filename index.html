@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LABORATORIO TIPOGRÁFICO</title>
+
+  <!-- Adobe Fonts (Jetlab Variable) -->
+  <link rel="stylesheet" href="https://use.typekit.net/thr2oqn.css">
+
+  <!-- Alias interno: tú usarás "jetlabfont" -->
+  <style>
+    :root{
+      --jetlabfont: "jetlab-variable", sans-serif;
+    }
+  </style>
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+</head>
+
+<body>
+  <!-- TOP TITLE -->
+  <header id="titleBar">
+    <div class="titleLeft">
+      <div class="appTitle">LABORATORIO TIPOGRÁFICO</div>
+      <div class="appSub">TIPO · REJILLA · DEFORMACIÓN · EXPORTACIÓN</div>
+    </div>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <div id="shell">
+
+    <!-- LEFT PANEL -->
+    <aside id="left">
+      <div class="section">
+        <div class="sectionTitle">CONTROL DE ENTRADA</div>
+        <div class="row">
+          <select id="modeSelect" class="select">
+            <option value="animation" selected>Animación</option>
+            <option value="static">Estático</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="sectionTitle">SALIDA</div>
+
+        <div class="segRow">
+          <button id="btnHorizontal" class="seg active" type="button">Horizontal</button>
+          <button id="btnVertical" class="seg" type="button">Vertical</button>
+        </div>
+
+        <label class="ctrl">
+          <span>Filas</span>
+          <input id="rows" type="range" min="2" max="40" value="14" />
+        </label>
+
+        <label class="ctrl">
+          <span>Desfase de filas</span>
+          <input id="rowOffset" type="range" min="-100" max="100" value="18" />
+        </label>
+
+        <label class="ctrl">
+          <span>Columnas</span>
+          <input id="cols" type="range" min="2" max="60" value="22" />
+        </label>
+
+        <label class="ctrl">
+          <span>Suavizado</span>
+          <input id="ease" type="range" min="0" max="100" value="72" />
+        </label>
+      </div>
+
+      <div class="section">
+        <div class="sectionTitle">TIPOGRAFÍA</div>
+
+        <label class="inlineInput">
+          <span>Texto</span>
+          <input id="glyphInput" type="text" value="S" maxlength="10" />
+        </label>
+
+        <!-- NUEVO: composición por letras (slots) -->
+        <label class="radio" style="margin-top:10px;">
+          <input id="useSlots" type="checkbox" />
+          <span>Componer por letras (S I G N E 1 3)</span>
+        </label>
+
+        <div id="slotWrap" style="margin-top:10px;">
+          <div class="miniTitle">Letras</div>
+          <div class="row" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <select id="slot0" class="select small">
+              <option value="S" selected>S</option><option value="I">I</option><option value="G">G</option><option value="N">N</option><option value="E">E</option><option value="1">1</option><option value="3">3</option>
+            </select>
+            <select id="slot1" class="select small">
+              <option value="S">S</option><option value="I" selected>I</option><option value="G">G</option><option value="N">N</option><option value="E">E</option><option value="1">1</option><option value="3">3</option>
+            </select>
+            <select id="slot2" class="select small">
+              <option value="S">S</option><option value="I">I</option><option value="G" selected>G</option><option value="N">N</option><option value="E">E</option><option value="1">1</option><option value="3">3</option>
+            </select>
+            <select id="slot3" class="select small">
+              <option value="S">S</option><option value="I">I</option><option value="G">G</option><option value="N" selected>N</option><option value="E">E</option><option value="1">1</option><option value="3">3</option>
+            </select>
+            <select id="slot4" class="select small">
+              <option value="S">S</option><option value="I">I</option><option value="G">G</option><option value="N">N</option><option value="E" selected>E</option><option value="1">1</option><option value="3">3</option>
+            </select>
+            <select id="slot5" class="select small">
+              <option value="S">S</option><option value="I">I</option><option value="G">G</option><option value="N">N</option><option value="E">E</option><option value="1" selected>1</option><option value="3">3</option>
+            </select>
+            <select id="slot6" class="select small">
+              <option value="S">S</option><option value="I">I</option><option value="G">G</option><option value="N">N</option><option value="E">E</option><option value="1">1</option><option value="3" selected>3</option>
+            </select>
+          </div>
+          <div class="appSub" style="margin-top:8px; opacity:.7;">
+            Consejo: usa la rueda para zoom y arrastra para moverte por el lienzo.
+          </div>
+        </div>
+
+        <label class="inlineSelect">
+          <span>Fuente</span>
+          <select id="fontSelect" class="select small">
+            <option value="system" selected>Sistema</option>
+            <option value="custom">Jetlab (jetlabfont)</option>
+          </select>
+        </label>
+
+        <label class="ctrl">
+          <span>Tamaño tipografía</span>
+          <input id="typeScale" type="range" min="50" max="250" value="100" />
+        </label>
+
+        <label class="ctrl">
+          <span>Zoom (vista)</span>
+          <input id="zoom" type="range" min="50" max="250" value="100" />
+        </label>
+
+        <label class="ctrl">
+          <span>Deformación</span>
+          <input id="deform" type="range" min="0" max="100" value="45" />
+        </label>
+      </div>
+
+      <div class="section">
+        <div class="sectionTitle">COLOR</div>
+
+        <label class="radio">
+          <input id="invertBg" type="checkbox" />
+          <span>Invertir fondo</span>
+        </label>
+
+        <label class="radio">
+          <input id="bw" type="checkbox" />
+          <span>Blanco y negro</span>
+        </label>
+
+        <div class="miniTitle">Reiniciar</div>
+        <div class="swatchGrid">
+          <button id="btnColorReset" class="smallBtn" type="button">Reiniciar</button>
+
+          <div class="swatch"><input id="c1" type="color" value="#d86db8" /></div>
+          <div class="swatch"><input id="c2" type="color" value="#62c3d5" /></div>
+          <div class="swatch"><input id="c3" type="color" value="#ff6b6b" /></div>
+          <div class="swatch"><input id="c4" type="color" value="#2f7a64" /></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT AREA: TOP BAR + CANVAS -->
+    <main id="right">
+      <!-- TRANSPORT BAR (TOP) -->
+      <div id="transportBar">
+        <div class="tbLeft">
+          <div class="pillInput">
+            <input id="exportW" type="number" value="1080" min="300" max="8000" />
+          </div>
+          <div class="pillInput">
+            <input id="exportH" type="number" value="1080" min="300" max="8000" />
+          </div>
+          <div class="tbMeta">(1×1)</div>
+        </div>
+
+        <div class="tbCenter">
+          <button id="btnPlay" class="tbBtn" type="button">⏯</button>
+          <button id="btnLoop" class="tbBtn" type="button">Bucle: NO</button>
+
+          <div class="timeReadout">
+            <span id="frameNow">0f</span>
+            <span class="sep">/</span>
+            <span id="frameMax">800f</span>
+          </div>
+
+          <input id="scrub" type="range" min="0" max="800" value="0" />
+        </div>
+
+        <div class="tbRight">
+          <div class="speedBlock">
+            <div class="speedLabel">Velocidad</div>
+            <input id="speed" type="range" min="0" max="200" value="70" />
+          </div>
+
+          <button id="btnTheme" class="tbBtn" type="button">NOCHE</button>
+          <button id="btnExport" class="tbBtn primary" type="button">Exportar vídeo</button>
+        </div>
+      </div>
+
+      <!-- CANVAS -->
+      <div id="stageWrap">
+        <div id="stage"></div>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="sketch.js"></script>
+</body>
+</html>
